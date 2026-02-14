@@ -1,15 +1,30 @@
 import { Link } from 'react-router-dom';
 import { FiTrendingUp, FiTrendingDown, FiChevronRight } from 'react-icons/fi';
 
-export default function Card({ title, value, icon, color = "primary", link, trend, description }) {
-  const colors = {
-    primary: "bg-gradient-to-r from-indigo-500 to-purple-600",
-    success: "bg-gradient-to-r from-emerald-500 to-teal-600",
-    warning: "bg-gradient-to-r from-amber-500 to-orange-500",
-    danger: "bg-gradient-to-r from-rose-500 to-pink-600",
-  };
+// تعريف الألوان برا الكومبوننت
+const colors = {
+  primary: "bg-gradient-to-r from-indigo-500 to-purple-600",
+  success: "bg-gradient-to-r from-emerald-500 to-teal-600",
+  warning: "bg-gradient-to-r from-amber-500 to-orange-500",
+  danger: "bg-gradient-to-r from-rose-500 to-pink-600",
+};
 
-  const CardContent = () => (
+// دالة مساعدة لجلب اللون
+const getColorClass = (colorKey) => {
+  return colors[colorKey] || colors.primary;
+};
+
+// الكومبوننت الداخلي
+const CardContent = ({ 
+  title = "", 
+  value = "", 
+  icon = null, 
+  color = "primary", 
+  link = null, 
+  trend = "", 
+  description = null 
+}) => {
+  return (
     <div className="bg-white rounded-xl border border-gray-100 shadow-lg p-6 hover:shadow-xl transition-all duration-300 cursor-pointer group">
       <div className="flex items-center justify-between mb-4">
         <div>
@@ -32,7 +47,7 @@ export default function Card({ title, value, icon, color = "primary", link, tren
             </div>
           )}
         </div>
-        <div className={`${colors[color]} p-4 rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+        <div className={`${getColorClass(color)} p-4 rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-300`}>
           {icon}
         </div>
       </div>
@@ -47,14 +62,43 @@ export default function Card({ title, value, icon, color = "primary", link, tren
       </div>
     </div>
   );
+};
 
+// المكون الرئيسي
+export default function Card({ 
+  title = "", 
+  value = "", 
+  icon = null, 
+  color = "primary", 
+  link = null, 
+  trend = "", 
+  description = null 
+}) {
   if (link) {
     return (
       <Link to={link} className="block">
-        <CardContent />
+        <CardContent 
+          title={title}
+          value={value}
+          icon={icon}
+          color={color}
+          link={link}
+          trend={trend}
+          description={description}
+        />
       </Link>
     );
   }
 
-  return <CardContent />;
+  return (
+    <CardContent 
+      title={title}
+      value={value}
+      icon={icon}
+      color={color}
+      link={link}
+      trend={trend}
+      description={description}
+    />
+  );
 }

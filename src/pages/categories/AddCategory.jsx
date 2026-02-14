@@ -10,9 +10,16 @@ export default function AddCategory() {
     status: "active"
   });
 
+  // ✅ إضافة نوع الحدث
   const submit = (e) => {
     e.preventDefault();
     console.log(form);
+  };
+
+  // ✅ دالة لرفع الصورة مع التحقق من null
+  const handleImageChange = (e) => {
+    const file = e.target.files?.[0] || null;
+    setForm({ ...form, image: file });
   };
 
   return (
@@ -52,7 +59,7 @@ export default function AddCategory() {
             </div>
           </div>
 
-          {/* Description */}
+          {/* Description - ✅ تصحيح الـ rows */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Description
@@ -60,13 +67,13 @@ export default function AddCategory() {
             <textarea
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
-              rows="4"
+              rows={4}  // ✅ من غير علامات تنصيص
               className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
               placeholder="Describe this category..."
             />
           </div>
 
-          {/* Image Upload */}
+          {/* Image Upload - ✅ استخدام الدالة الجديدة */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Category Image
@@ -82,7 +89,7 @@ export default function AddCategory() {
               <input
                 type="file"
                 accept="image/*"
-                onChange={(e) => setForm({ ...form, image: e.target.files[0] })}
+                onChange={handleImageChange}  // ✅ استخدام الدالة الجديدة
                 className="hidden"
                 id="category-image"
               />
@@ -92,6 +99,12 @@ export default function AddCategory() {
               >
                 Choose File
               </label>
+              {/* ✅ عرض اسم الملف بعد الاختيار */}
+              {form.image && (
+                <p className="mt-2 text-sm text-emerald-600">
+                  Selected: {form.image.name}
+                </p>
+              )}
             </div>
           </div>
 
